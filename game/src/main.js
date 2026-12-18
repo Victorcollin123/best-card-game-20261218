@@ -5,7 +5,7 @@
 // Keywords: rush, guard, pierce, draw, mend, burst, veil. Light lanterns by dealing damage;
 // first court to fall (life 0) loses. Keyboard: 1-7 play, E end turn, R restart, L loss screen.
 import { CARDS, SUITS, RIVALS, ACHIEVEMENTS, RELICS, LANTERNS, KEYWORDS, RARITY_COLOUR } from './catalog.js';
-import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS } from './lore.js';
+import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS, COURT_CHRONICLE, RELIC_NOTES, RIVAL_DOSSIERS, LANTERN_RITES, TABLE_ETIQUETTE } from './lore.js';
 
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
@@ -183,6 +183,11 @@ function endTurn() {
   log(pick(TURN_BANNERS));
   if (S.turn % 3 === 0) log(pick(RIVAL_TAUNTS));
   if (S.turn % 4 === 0) log(pick(COURT_SAYINGS));
+  if (S.turn % 3 === 0) log(pick(COURT_CHRONICLE));
+  if (S.turn % 5 === 0) log(pick(RELIC_NOTES));
+  if (S.turn % 6 === 0) log(pick(RIVAL_DOSSIERS));
+  if (S.turn % 7 === 0) log(pick(LANTERN_RITES));
+  if (S.turn % 8 === 0) log(pick(TABLE_ETIQUETTE));
   sweep();
 }
 
