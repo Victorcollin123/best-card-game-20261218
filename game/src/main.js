@@ -5,7 +5,7 @@
 // Keywords: rush, guard, pierce, draw, mend, burst, veil. Light lanterns by dealing damage;
 // first court to fall (life 0) loses. Keyboard: 1-7 play, E end turn, R restart, L loss screen.
 import { CARDS, SUITS, RIVALS, ACHIEVEMENTS, RELICS, LANTERNS, KEYWORDS, RARITY_COLOUR } from './catalog.js';
-import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS, COURT_CHRONICLE, RELIC_NOTES, RIVAL_DOSSIERS, LANTERN_RITES, TABLE_ETIQUETTE } from './lore.js';
+import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS, COURT_CHRONICLE, RELIC_NOTES, RIVAL_DOSSIERS, LANTERN_RITES, TABLE_ETIQUETTE, SUIT_HISTORIES, DUEL_SAYINGS_MORE, GALLERY_NOTES, ACHIEVEMENT_LORE, SEASON_CLOSING } from './lore.js';
 
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
@@ -188,6 +188,11 @@ function endTurn() {
   if (S.turn % 6 === 0) log(pick(RIVAL_DOSSIERS));
   if (S.turn % 7 === 0) log(pick(LANTERN_RITES));
   if (S.turn % 8 === 0) log(pick(TABLE_ETIQUETTE));
+  if (S.turn % 9 === 0) log(pick(SUIT_HISTORIES));
+  if (S.turn % 10 === 0) log(pick(DUEL_SAYINGS_MORE));
+  if (S.turn % 11 === 0) log(pick(GALLERY_NOTES));
+  if (S.turn % 12 === 0) log(pick(ACHIEVEMENT_LORE));
+  if (S.turn % 13 === 0) log(pick(SEASON_CLOSING));
   sweep();
 }
 
