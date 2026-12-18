@@ -5,6 +5,7 @@
 // Keywords: rush, guard, pierce, draw, mend, burst, veil. Light lanterns by dealing damage;
 // first court to fall (life 0) loses. Keyboard: 1-7 play, E end turn, R restart, L loss screen.
 import { CARDS, SUITS, RIVALS, ACHIEVEMENTS, RELICS, LANTERNS, KEYWORDS, RARITY_COLOUR } from './catalog.js';
+import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS } from './lore.js';
 
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
@@ -144,7 +145,7 @@ function attack(attacker, target) {
 function hurtRival(n) {
   S.rivalLife -= n; S.score += n * 25;
   const lit = Math.min(9, Math.floor((24 - S.rivalLife) / 3) + 2);
-  if (lit > S.lanterns) { S.lanterns = lit; log(`${LANTERNS[lit - 1]} lantern lit — ${lit} of 9!`); }
+  if (lit > S.lanterns) { S.lanterns = lit; log(`${LANTERNS[lit - 1]} lantern lit — ${lit} of 9!`); log(LANTERN_LORE[lit - 1][1]); }
 }
 function checkAchievements() {
   if (S.played >= 1) S.achievements.add(0);
@@ -179,6 +180,9 @@ function endTurn() {
   S.board.forEach(c => { c.ready = true; c.veiled = false; });
   drawCard('you');
   log(`— Turn ${S.turn}: your move (${S.mana} mana).`);
+  log(pick(TURN_BANNERS));
+  if (S.turn % 3 === 0) log(pick(RIVAL_TAUNTS));
+  if (S.turn % 4 === 0) log(pick(COURT_SAYINGS));
   sweep();
 }
 
@@ -373,6 +377,7 @@ function titleScreen() {
     text(s.name, x, 420, 14, s.colour, 'center', true);
     text('10 cards', x, 440, 11, '#cbbfe8', 'center');
   });
+  text(SUIT_MOTTOS.ember + '  ' + SUIT_MOTTOS.veil, 640, 462, 13, '#8a76c0', 'center', true);
   text('Play cards for mana, strike with ready cards, light all nine lanterns', 640, 486, 17, '#fff6e0', 'center');
   text('before Mother Briar snuffs your court. Keywords: rush · guard · pierce', 640, 512, 17, '#fff6e0', 'center');
   text('draw · mend · burst · veil.  Click / press Enter to begin the duel.', 640, 538, 17, '#fff6e0', 'center');
