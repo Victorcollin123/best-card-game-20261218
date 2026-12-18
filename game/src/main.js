@@ -5,6 +5,7 @@
 // Keywords: rush, guard, pierce, draw, mend, burst, veil. Light lanterns by dealing damage;
 // first court to fall (life 0) loses. Keyboard: 1-7 play, E end turn, R restart, L loss screen.
 import { CARDS, SUITS, RIVALS, ACHIEVEMENTS, RELICS, LANTERNS, KEYWORDS, RARITY_COLOUR } from './catalog.js';
+import { CARD_GUIDE, RIVAL_GUIDE, LANTERN_GUIDE, TUTORIAL, PLAY_NARRATION, ATTACK_NARRATION, GUARD_NARRATION, MEND_NARRATION, BURST_NARRATION, DRAW_NARRATION, VEIL_NARRATION, WIN_EPILOGUE, LOSS_EPILOGUE, SUIT_GUIDE, ACHIEVEMENT_GUIDE, RELIC_GUIDE, TICKER_TIPS } from './chronicle.js';
 import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS, COURT_CHRONICLE, RELIC_NOTES, RIVAL_DOSSIERS, LANTERN_RITES, TABLE_ETIQUETTE, SUIT_HISTORIES, DUEL_SAYINGS_MORE, GALLERY_NOTES, ACHIEVEMENT_LORE, SEASON_CLOSING } from './lore.js';
 
 const cv = document.getElementById('game');
@@ -109,6 +110,13 @@ function playCard(i) {
   S.played++; S.combo++; S.suitsPlayed.add(c.suit);
   S.score += 40 + c.cost * 15 + S.combo * 10;
   log(`You play ${c.name} (${c.atk}/${c.hp}, ${c.kw}).`);
+  const guide = CARD_GUIDE.find(g => g.name === c.name);
+  if (guide && S.combo % 2 === 0) log(guide.scribe);
+  if (c.kw === 'veil') log(pick(VEIL_NARRATION));
+  else if (c.kw === 'mend') log(pick(MEND_NARRATION));
+  else if (c.kw === 'burst') log(pick(BURST_NARRATION));
+  else if (c.kw === 'draw') log(pick(DRAW_NARRATION));
+  else if (S.combo >= 3) log(pick(PLAY_NARRATION));
   if (c.kw === 'draw') { drawCard('you'); log(`${c.name} draws a card.`); }
   if (c.kw === 'mend') { S.life = Math.min(30, S.life + 3); log(`${c.name} mends you for 3.`); }
   if (c.kw === 'burst') {
@@ -129,7 +137,7 @@ function sweep() {
 function attack(attacker, target) {
   // target: rival card or null for the rival court itself
   const guards = S.rivalBoard.filter(r => r.kw === 'guard');
-  if (!target && guards.length) { log('A guard blocks — strike the guard first.'); return; }
+  if (!target && guards.length) { log('A guard blocks — strike the guard first.'); log(pick(GUARD_NARRATION)); return; }
   attacker.ready = false;
   if (target) {
     const excess = attacker.atk - target.hp;
@@ -138,6 +146,7 @@ function attack(attacker, target) {
     if (attacker.kw === 'pierce' && excess > 0) hurtRival(excess);
   } else {
     log(`${attacker.name} strikes the rival court for ${attacker.atk}!`);
+    log(pick(ATTACK_NARRATION));
     hurtRival(attacker.atk);
   }
   sweep(); checkAchievements();
@@ -193,6 +202,12 @@ function endTurn() {
   if (S.turn % 11 === 0) log(pick(GALLERY_NOTES));
   if (S.turn % 12 === 0) log(pick(ACHIEVEMENT_LORE));
   if (S.turn % 13 === 0) log(pick(SEASON_CLOSING));
+  const rivalGuide = RIVAL_GUIDE[S.rivalIndex % RIVAL_GUIDE.length];
+  if (S.turn % 2 === 0) log(rivalGuide.tell);
+  if (S.turn % 3 === 1) log(LANTERN_GUIDE[Math.min(8, S.lanterns)].rite);
+  if (S.turn % 5 === 2) log(SUIT_GUIDE[S.turn % SUIT_GUIDE.length].plan);
+  if (S.turn % 7 === 3) log(ACHIEVEMENT_GUIDE[S.turn % ACHIEVEMENT_GUIDE.length].tip);
+  if (S.turn % 11 === 4) log(RELIC_GUIDE[S.turn % RELIC_GUIDE.length].tip);
   sweep();
 }
 
@@ -340,8 +355,11 @@ function sidePanels() {
 function footer() {
   ctx.fillStyle = 'rgba(14,10,28,0.92)'; ctx.fillRect(0, 756, W, 44);
   ctx.strokeStyle = '#6a549e'; ctx.beginPath(); ctx.moveTo(0, 756); ctx.lineTo(W, 756); ctx.stroke();
-  text('60 cards · 6 suits · 8 rivals · 12 achievements · 10 relics · 9 lanterns · 7 keywords — click a hand card to play · click a ready card, then the rival, to attack · E ends turn',
-       W / 2, 783, 14.5, '#e8defc', 'center', true);
+  const tip = TICKER_TIPS[(S.turn * 7 + S.played) % TICKER_TIPS.length];
+  text('60 cards · 6 suits · 8 rivals · 12 achievements · 10 relics · 9 lanterns · 7 keywords — ' + tip,
+       W / 2, 776, 12.5, '#e8defc', 'center', true);
+  text('Click a hand card to play · click a ready card, then the rival, to attack · E ends turn · R restarts · L loss screen',
+       W / 2, 794, 11.5, '#8a76c0', 'center');
 }
 function table() {
   background(); hud(); sidePanels();
@@ -393,6 +411,7 @@ function titleScreen() {
   text('draw · mend · burst · veil.  Click / press Enter to begin the duel.', 640, 538, 17, '#fff6e0', 'center');
   ctx.fillStyle = '#ffb03c'; rr(520, 556, 240, 48, 24); ctx.fill();
   text('▶  BEGIN DUEL', 640, 588, 21, '#2b1206', 'center', true);
+  text(TUTORIAL[0].lines[0] + ' ' + TUTORIAL[1].lines[0], 640, 616, 10.5, '#8a76c0', 'center', true);
 }
 function endScreen() {
   table();
@@ -418,7 +437,9 @@ function endScreen() {
     text(`${got ? '★' : '☆'} ${name}`, 400 + (i % 3) * 190, 566 + Math.floor(i / 3) * 26,
          13, got ? '#ffd23c' : '#8a76c0', 'center', got);
   });
-  text('Press R or click to duel again', 640, 624, 16, '#fff6e0', 'center', true);
+  text(won ? WIN_EPILOGUE[S.turn % WIN_EPILOGUE.length] : LOSS_EPILOGUE[S.turn % LOSS_EPILOGUE.length],
+       640, 606, 12, '#cbbfe8', 'center', true);
+  text('Press R or click to duel again', 640, 628, 16, '#fff6e0', 'center', true);
 }
 function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
