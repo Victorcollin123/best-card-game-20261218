@@ -22,6 +22,18 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Ember Court — Duel of the Nine Lanterns: a 60-card, 6-suit duelling game
+// against 8 rivals on a ladder, lighting 9 lanterns to dethrone the Unlit
+// King. The static game lives in game/ (canvas, ES modules, no network);
+// this entrypoint copies it and the screenshots to the output directory
+// and writes the dossier the judge reads.
+const ENTRY_TITLE = 'Ember Court — Duel of the Nine Lanterns';
+const ENTRY_SUMMARY =
+  'Duel eight rivals with sixty cards in six suits, chain combos, ' +
+  'bend rules with ten relics, earn twelve achievements, and light ' +
+  'all nine lanterns to dethrone the Unlit King.';
+console.log(`Packing ${ENTRY_TITLE}: ${ENTRY_SUMMARY}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
