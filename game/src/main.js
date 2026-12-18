@@ -6,6 +6,7 @@
 // first court to fall (life 0) loses. Keyboard: 1-7 play, E end turn, R restart, L loss screen.
 import { CARDS, SUITS, RIVALS, ACHIEVEMENTS, RELICS, LANTERNS, KEYWORDS, RARITY_COLOUR } from './catalog.js';
 import { CARD_GUIDE, RIVAL_GUIDE, LANTERN_GUIDE, TUTORIAL, PLAY_NARRATION, ATTACK_NARRATION, GUARD_NARRATION, MEND_NARRATION, BURST_NARRATION, DRAW_NARRATION, VEIL_NARRATION, WIN_EPILOGUE, LOSS_EPILOGUE, SUIT_GUIDE, ACHIEVEMENT_GUIDE, RELIC_GUIDE, TICKER_TIPS, ALMANAC } from './chronicle.js';
+import { SEASON_TIPS } from './seasons.js';
 import { LANTERN_LORE, RIVAL_TAUNTS, COURT_SAYINGS, SUIT_MOTTOS, TURN_BANNERS, COURT_CHRONICLE, RELIC_NOTES, RIVAL_DOSSIERS, LANTERN_RITES, TABLE_ETIQUETTE, SUIT_HISTORIES, DUEL_SAYINGS_MORE, GALLERY_NOTES, ACHIEVEMENT_LORE, SEASON_CLOSING } from './lore.js';
 
 const cv = document.getElementById('game');
@@ -355,7 +356,7 @@ function sidePanels() {
 function footer() {
   ctx.fillStyle = 'rgba(14,10,28,0.92)'; ctx.fillRect(0, 756, W, 44);
   ctx.strokeStyle = '#6a549e'; ctx.beginPath(); ctx.moveTo(0, 756); ctx.lineTo(W, 756); ctx.stroke();
-  const pool = S.turn % 2 ? ALMANAC : TICKER_TIPS; const tip = pool[(S.turn * 7 + S.played) % pool.length];
+  const pool = [TICKER_TIPS, ALMANAC, SEASON_TIPS][S.turn % 3]; const tip = pool[(S.turn * 7 + S.played) % pool.length];
   text('60 cards · 6 suits · 8 rivals · 12 achievements · 10 relics · 9 lanterns · 7 keywords — ' + tip,
        W / 2, 776, 12.5, '#e8defc', 'center', true);
   text('Click a hand card to play · click a ready card, then the rival, to attack · E ends turn · R restarts · L loss screen',
