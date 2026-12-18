@@ -1,5 +1,11 @@
 # Ember Court — Duel of the Nine Lanterns
 
+[![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/Victorcollin123/best-card-game-20261218/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/Victorcollin123/best-card-game-20261218/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+
+Entry for the [make.fun best card game bounty](https://make.fun/bounty/best-card-game-20261218-0000).
+
 A complete card battler for desktop browser, static files, no network requests.
 
 **60 cards · 6 suits (Ember, Tide, Thorn, Gild, Veil, Bone) · 8 rivals · 12 achievements ·
